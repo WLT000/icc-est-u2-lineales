@@ -1,12 +1,12 @@
-package lineales;
+package stacks;
 
 import java.util.Stack;
 
 import models.Person;
 
-public class StackEjemplos {
+public class StacksEjemplos {
 
-    public StackEjemplos() {
+    public StacksEjemplos() {
         runEjemolo1();
         runEjemolo2();
         runEjemolo3();
@@ -24,19 +24,24 @@ public class StackEjemplos {
          * [a+b) - > FALSE
          * {(a)+(a+n)} - > TRUE
          */
-        String c = "()[]";
-        Stack<Character> s = new Stack<>();
-        for (char l : s) {
-            if(c == "(" || c == "["  ){
-                s.push(c);
-            }
-            if(c == ")" || c == "]"){
-                char u = s.poop();
-                if(u.equals(c)){
-                    return false;
-                }
-            }
+        String expresion = "{()+()}";
+        
+        Stack<Character> pila = new Stack<>();
+        for (char ch : expresion.toCharArray()) {
+            if(ch == '(' || ch == '[' || ch == '{' ){
 
+                pila.push(ch);
+            }
+            char ultimo = pila.peek();
+
+            if(ultimo == '(' && ch == ')'|| ultimo == '[' && ch == ']' || ultimo == '{' && ch == '}') {
+                pila.pop();
+            }
+        }
+        if (pila.isEmpty()){
+            System.out.println("Es correcto");
+        }else{
+            System.out.println("Es incorrecto");
         }
         
     }
