@@ -1,5 +1,7 @@
 package stacks.demos;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 
 public class StackDemo2 {
     public String run(String text){
@@ -7,16 +9,16 @@ public class StackDemo2 {
         if (clean.isEmpty()){
             return "";
         }
-        Stack<String> stack = new Stack<>();
-        for(String pal : clean.split("\\s + ")){
+        Deque<String> stack = new ArrayDeque<>();
+        for(String pal : clean.split("\\s+")){
             stack.push(pal);
         }
         StringBuilder result = new StringBuilder();
         while ((!stack.isEmpty())) {
             if(result.length() > 0 ){
                 result.append(" ");
-                result.append(stack.pop());
             }
+            result.append(stack.pop());
         }
         return result.toString();
 

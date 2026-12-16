@@ -1,5 +1,7 @@
 package stacks.demos;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 
 public class StackDemo3 {
     public int run(String expression){
@@ -7,7 +9,7 @@ public class StackDemo3 {
             throw new IllegalArgumentException("Expresión vacía");
         }
         
-        Stack<Integer> stack = new Stack<>();
+        Deque<Integer> stack = new ArrayDeque<>();
         for (String operador : expression.strip().split("\\s+")) {
             if (!operador.equals("+") && !operador.equals("-")
                     && !operador.equals("*") && !operador.equals("/")) {
