@@ -7,10 +7,10 @@ import models.Person;
 public class StacksEjemplos {
 
     public StacksEjemplos() {
-        runEjemolo1();
-        runEjemolo2();
-        runEjemolo3();
-        reunEjemplo4();
+        //runEjemolo1();
+        //runEjemolo2();
+        //runEjemolo3();
+        //reunEjemplo4();
 
 
         //¿Por que la pila de numeros pesa mas que los objetos?

@@ -6,9 +6,9 @@ public class StacksDemos {
 
         System.out.println("Demo 1");
         StackDemo1 delimitacion =new StackDemo1();
-        boolean bal = delimitacion.run();
-        System.out.println(bal);
+        delimitacion.run();
         
+
         System.out.println("Demo 2");
         StackDemo2 inversion = new StackDemo2();
         inversion.run(null);

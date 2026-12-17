@@ -1,45 +1,52 @@
 package stacks.exercises;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
 
 public class StackEjercicio1 {
-    public static class RegistroResultados{
-        private List<String> salida;
-        private int tamanio ;
-
-        public RegistroResultados(List<String> salida, int tamanio) {
-            this.salida = salida;
-            this.tamanio = tamanio;
-        }
-
-        public List<String> getSalida() {
-            return salida;
-        }
-
-        public int getTamanio() {
-            return tamanio;
-        }
+    private Deque<Integer> pila = new ArrayDeque<>();
+    
+    public void insertar(int valor){
+        pila.push(valor);
     }
-    public RegistroResultados ejecutarOperaciones(List<String> ejecutar){
-        Deque<Integer> pila = new ArrayDeque<>();
-        List<String> salida = new ArrayList<>();
-        for (String ejec : ejecutar) {
-            String cmd = ejec.trim();
-            if(cmd.startsWith("push")){
-                int valor = Integer.parseInt(cmd.substring(5).trim());
-                pila.push(valor);
-            }else if(cmd.equals("peek")){
-                salida.add(pila.isEmpty() ? "pila vacía" : String.valueOf(pila.peek()));
-            }else if (cmd.equals("pop")) {
-                salida.add(pila.isEmpty() ? "Pila vacía" : String.valueOf(pila.pop()));
-            }else if (cmd.equals("size")){
-                salida.add(String.valueOf(pila.size()));
-            }
+    public String consultar(){
+        if(pila.isEmpty()){
+            return "Pila vacia";
         }
-        RegistroResultados resultado = new RegistroResultados(salida, pila.size());
-        return resultado; 
+        return String.valueOf(pila.peek());
     }
+    public String retirar(){
+        if(pila.isEmpty()){
+            return "Pila vacia";
+        }
+        return String.valueOf(pila.pop());
+    }
+    public int tamanio(){
+        return pila.size();
+    }
+    public void run(){
+        System.out.println("Ejercicio 3.01");
+        insertar(4);
+        insertar(7);
+        System.out.println(consultar());
+        System.out.println(retirar());
+        System.out.println(tamanio());
+
+        System.out.println("pila vacia");
+        pila.clear();
+        System.out.println(retirar());
+        System.out.println(consultar());
+
+        System.out.println("Caso adicional");
+        insertar(8);
+        insertar(5);
+        insertar(7);
+        insertar(1);
+        System.out.println(consultar());
+        System.out.println(retirar());
+        System.out.println(tamanio());
+
+    }
+
 }
+
