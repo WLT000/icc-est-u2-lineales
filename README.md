@@ -6,7 +6,8 @@ Trabajo sobre pilas y stacks donde realizamos ejemplos, ejecicios donde mostramo
 
 estructura del proyecto:
 
-![alt text](evidencias/assets/estucturaProyect.png)
+
+![alt text](evidencias/assets/estructura.png)
 
 
 las salidas las mostramos en el archivo md.
